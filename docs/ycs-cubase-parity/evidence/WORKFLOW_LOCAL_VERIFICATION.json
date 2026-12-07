@@ -1,0 +1,78 @@
+{
+  "date": "2026-10-16",
+  "baseline_commit": "d17c9131ce8f79d62a8d78e4bd280a6e34486759",
+  "platform": "Linux cloud",
+  "native_windows": "pending workflow",
+  "physical_16gb_pc": "not tested",
+  "ui_adapter_is_not_audio_engine": true,
+  "baseline_rust": {
+    "passed": 219,
+    "failed": 0,
+    "ignored": 7
+  },
+  "final_rust": {
+    "passed": 221,
+    "failed": 0,
+    "ignored": 7
+  },
+  "render_before": {
+    "synthesis_seconds": 1.006616676,
+    "mix_render_seconds": 0.300521345,
+    "sha256": "c54e31d1bc5bf53cce14615f960ebcbacec12214996640e9f566a7d2fe673ae8",
+    "duration": 30.315166666666666,
+    "memory_budget": {
+      "aggregate_minutes": 1.9075982638888889,
+      "disk_backed_tracks": 4,
+      "estimated_managed_bytes": 72417280,
+      "limit_bytes": 536870912,
+      "scope": "Estimated PCM windows, waveforms and worker allowance; excludes UI, OS file cache and neural model",
+      "source_pcm_bytes": 43951064,
+      "source_windows_bytes": 1048576,
+      "waveform_bytes": 65536,
+      "worker_allowance_bytes": 71303168
+    }
+  },
+  "render_after": {
+    "synthesis_seconds": 1.105224129,
+    "mix_render_seconds": 0.349478125,
+    "sha256": "c54e31d1bc5bf53cce14615f960ebcbacec12214996640e9f566a7d2fe673ae8",
+    "duration": 30.315166666666666,
+    "memory_budget": {
+      "aggregate_minutes": 1.9075982638888889,
+      "disk_backed_tracks": 4,
+      "estimated_managed_bytes": 72417280,
+      "limit_bytes": 536870912,
+      "scope": "Estimated PCM windows, waveforms and worker allowance; excludes UI, OS file cache and neural model",
+      "source_pcm_bytes": 43951064,
+      "source_windows_bytes": 1048576,
+      "waveform_bytes": 65536,
+      "worker_allowance_bytes": 71303168
+    }
+  },
+  "app_ui": {
+    "platform": "linux",
+    "production_app": true,
+    "ipc": "test adapter",
+    "real_audio": false,
+    "unified_selection": true,
+    "inspector_persists": true,
+    "lower_zone_editor_mixer": true,
+    "group_nudge_duplicate_undo": true,
+    "event_gain_undo_redo": true,
+    "velocity_lane": true,
+    "typing_protection": true,
+    "profile_16gb_30hz": true,
+    "composition_ui_removed": true,
+    "cubase_xml_import_validation": true,
+    "viewport_1366x768": {
+      "lane_height": 136.5,
+      "visible_lane_height": 136.5,
+      "lower_zone_height": 260
+    },
+    "save_command": true,
+    "transport_shortcuts": true,
+    "errors": []
+  },
+  "node_tests_passed": 44,
+  "status_poll_rate_30hz_contract": true
+}

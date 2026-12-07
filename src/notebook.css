@@ -1,0 +1,137 @@
+/* Desktop 1.1: use the available client area at notebook DPI settings. */
+:root{font-size:14px;--muted:#a5b7cb}
+html,body,#root{width:100%;height:100%;min-width:0;min-height:0;overflow:hidden}
+.studio.notebook-studio{min-width:0;min-height:0;height:100dvh;width:100%;font-size:14px}
+.notebook-studio .topbar{height:auto;min-height:54px;gap:12px;padding:7px 12px;flex-wrap:wrap}
+.notebook-studio .brand strong{font-size:13px;letter-spacing:.6px}
+.notebook-studio .brand-mark{width:36px;height:36px;min-width:36px}
+.notebook-studio .brand small{font-size:9px;letter-spacing:1px}
+.notebook-studio .version{display:inline-block;font-size:11px}
+.notebook-studio .project-title{font-size:13px;min-width:100px}
+.notebook-studio .project-title small{font-size:11px}
+.notebook-studio .topbar nav{flex-wrap:wrap;gap:3px;justify-content:flex-end}
+.notebook-studio .topbar nav button{font-size:12px;min-height:32px;padding:5px 7px}
+.notebook-studio .transport{min-height:61px;padding:7px 12px;gap:12px;overflow:visible;flex-wrap:wrap}
+.notebook-studio .transport button{min-height:30px;font-size:12px}
+.notebook-studio .time-display{font-size:24px;min-width:134px}
+.notebook-studio .time-display small{font-size:11px}
+.notebook-studio .ab-group>span{font-size:12px}
+.notebook-studio .ab-group>span small{font-size:10px}
+.notebook-studio .ab-group button{font-size:12px;padding:5px 8px}
+.notebook-studio .dsp-load span{font-size:10px}
+.notebook-studio .workspace-modes{display:flex;flex-wrap:wrap;padding:4px 10px;gap:3px;min-height:35px}
+.notebook-studio .workspace-modes button{font-size:12px;min-height:28px;padding:4px 9px;letter-spacing:.2px}
+.notebook-studio .workspace-modes>span{font-size:11px}
+.notebook-studio .workstation{height:100%;width:100%;min-width:0;min-height:0;border:0;overflow:hidden}
+.notebook-studio .workspace-heading{height:auto;min-height:38px;padding:5px 10px;font-size:12px;gap:8px;flex-wrap:wrap}
+.notebook-studio .workspace-heading button,.notebook-studio .timeline-zoom,.notebook-studio .timeline-zoom select{font-size:12px;min-height:26px}
+.notebook-studio .workspace-heading>div{flex-wrap:wrap;gap:5px}
+.notebook-studio .workspace-heading .tiny{display:none}
+.notebook-studio .track-row,.notebook-studio .ruler,.notebook-studio .regions-row{grid-template-columns:180px minmax(0,1fr)}
+.notebook-studio .track-label strong{font-size:13px}
+.notebook-studio .track-label small{font-size:12px;margin-top:5px}
+.notebook-studio .track-number{font-size:11px}
+.notebook-studio .ms button{width:23px;height:23px;min-height:23px;font-size:11px}
+.notebook-studio .clip-block small{font-size:10px;letter-spacing:0}
+.notebook-studio .ruler-time span{font-size:11px}
+.notebook-studio .ruler>div:first-child{font-size:11px;letter-spacing:.5px}
+.notebook-studio .timeline-bottom{padding:10px;font-size:11px;flex-wrap:wrap}
+.notebook-studio .arrangement{min-height:0;overflow:hidden}
+.notebook-studio .engineer{height:100%;min-height:0;min-width:0;width:100%;display:flex;flex-direction:column;overflow:hidden;background:#0b1524;border:0}
+.notebook-studio .engineer-scroll{overflow:auto;flex:1;min-height:0;overscroll-behavior:contain;scrollbar-gutter:stable}
+.notebook-studio .engineer-heading{min-height:54px;height:auto;padding:10px 14px;gap:10px}
+.notebook-studio .engineer-heading h2{font-size:14px;letter-spacing:.6px}
+.notebook-studio .engineer-heading .online,.notebook-studio .engineer-heading .offline{font-size:11px;letter-spacing:.3px}
+.notebook-studio .engineer-modes{display:flex;flex-wrap:wrap;padding:9px 12px;gap:5px}
+.notebook-studio .engineer-modes button{font-size:13px;min-height:32px;padding:5px 8px;flex:1 0 auto}
+.notebook-studio .intent-disclosure{border-top:1px solid #293e54}
+.notebook-studio .intent-disclosure>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;list-style:none;padding:12px 14px;font-size:13px;color:#cbdde9;background:#102134}
+.notebook-studio .intent-disclosure>summary:focus-visible{outline:2px solid #75e5ed;outline-offset:-3px}
+.notebook-studio .intent-disclosure>summary>span{color:#9de0e6;font-size:12px}
+.notebook-studio .intent-panel{padding:14px;overflow:visible}
+.notebook-studio .intent-panel .eyebrow{font-size:12px}
+.notebook-studio .style-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.notebook-studio .style-options button{font-size:12px;min-height:32px;padding:5px 4px}
+.notebook-studio .intent-panel textarea{font-size:14px;min-height:70px;line-height:1.55}
+.notebook-studio .auto-button{min-height:39px;font-size:13px;padding:9px}
+.notebook-studio .privacy-note{font-size:12px;line-height:1.55;align-items:flex-start}
+.notebook-studio .intent-panel h3{font-size:16px;line-height:1.4}
+.notebook-studio .hint,.notebook-studio .text-button{font-size:13px;line-height:1.6}
+.notebook-studio .example-commands button{font-size:13px;white-space:normal;text-align:left;line-height:1.4;min-height:34px}
+.notebook-studio .results-tabs{display:flex;flex-wrap:wrap;padding:7px 12px;gap:5px;height:auto;border-top:1px solid #293e54;position:sticky;top:0;z-index:1;background:#0c1a2b}
+.notebook-studio .results-tabs button{font-size:13px;min-height:32px;padding:6px 8px}
+.notebook-studio .results-tabs .plan-launch{color:#bbf5f4;border-color:#3d7b85;background:#12333c}
+.notebook-studio .engineer-content{flex:none;min-height:0;overflow:visible;padding:14px}
+.notebook-studio .messages p,.notebook-studio .suggestions p{font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.notebook-studio .messages small,.notebook-studio .suggestions small{font-size:12px}
+.notebook-studio .suggestions h3{font-size:15px;line-height:1.5}
+.notebook-studio .suggestions button{font-size:13px}
+.notebook-studio .command-input{flex:none;padding:10px 12px;background:#132034}
+.notebook-studio .command-input textarea{font-size:14px;line-height:1.5;min-height:64px;padding:9px 43px 9px 10px}
+.notebook-studio .command-input .send{top:22px;right:19px;min-height:34px;min-width:32px}
+.notebook-studio .command-input>small{font-size:11px;letter-spacing:0;line-height:1.4;gap:8px;overflow-wrap:anywhere}
+.notebook-studio .busy-card{font-size:14px;line-height:1.5}
+.notebook-studio .busy-card small{font-size:12px}
+.notebook-studio .inspector{height:100%;width:100%;min-width:0;overflow:auto;border:0}
+.notebook-studio .inspector>.pane-title{display:none}
+.notebook-studio .inspector h3{font-size:17px;line-height:1.4;overflow-wrap:anywhere}
+.notebook-studio .inspector>select{font-size:14px;min-height:34px}
+.notebook-studio .inspector-tabs{grid-template-columns:repeat(3,minmax(0,1fr));padding:10px;gap:5px}
+.notebook-studio .inspector-tabs button{font-size:12px;min-height:32px}
+.notebook-studio .source-meta{font-size:12px;line-height:1.5}
+.notebook-studio .inspector summary{font-size:14px}
+.notebook-studio .inspector summary small{font-size:12px}
+.notebook-studio .inspector .control>span,.notebook-studio .inspector .numeric,.notebook-studio .inspector .check{font-size:14px;line-height:1.5}
+.notebook-studio .inspector .control output{font-size:14px}
+.notebook-studio .inspector input[type=range]{height:22px}
+.notebook-studio .inspector .numeric input{font-size:14px;width:90px}
+.notebook-studio .inspector .band-tabs button{font-size:12px;min-height:30px}
+.notebook-studio .inspector .metrics>div,.notebook-studio .inspector .eq-scale{font-size:12px}
+.notebook-studio .mixer{height:100%;min-height:0;display:flex;border:0;flex:1;overflow:hidden}
+.notebook-studio .mixer>.pane-title{display:none}
+.notebook-studio .mixer-strips{overflow:auto;min-height:0;align-items:stretch;scrollbar-gutter:stable}
+.notebook-studio .strip{min-height:225px;min-width:118px;width:118px;padding:8px 9px;flex-shrink:0}
+.notebook-studio .strip-name{font-size:12px;min-height:25px;height:auto;line-height:1.4}
+.notebook-studio .strip-main{height:70px}
+.notebook-studio .strip-main .control output{font-size:12px}
+.notebook-studio .strip-main .control input{height:49px}
+.notebook-studio .strip>.control{margin:6px 0}
+.notebook-studio .strip>.control>span,.notebook-studio .strip>.control output{font-size:11px;margin-bottom:3px}
+.notebook-studio .strip>.control input{height:13px}
+.notebook-studio .strip-routing{font-size:10px;line-height:1.4}
+.notebook-studio .strip-foot button{font-size:11px;min-height:25px}
+.notebook-studio .bus-strip>strong,.notebook-studio .bus-strip>small{font-size:12px;line-height:1.5}
+.notebook-studio .bus-strip>button{font-size:11px;min-height:29px}
+.notebook-studio .master-strip{min-height:225px;width:220px;min-width:220px;z-index:2}
+.notebook-studio .master-strip>strong,.notebook-studio .master-values>span,.notebook-studio .master-strip .control>span{font-size:12px}
+.notebook-studio .master-values b{font-size:16px}
+.notebook-studio .master-strip .control output{font-size:13px}
+.notebook-studio .master-bottom{font-size:11px;flex-wrap:wrap;gap:6px}
+.notebook-studio .master-bottom button{font-size:11px;min-height:28px}
+.notebook-studio .master-strip>.hint{font-size:11px}
+.notebook-studio .statusbar{height:23px;min-height:23px;font-size:11px;gap:12px;overflow:hidden;padding:4px 12px}
+.notebook-studio .statusbar>span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.notebook-studio .modal-backdrop{z-index:1000;padding:12px}
+.notebook-studio .modal{max-height:calc(100dvh - 24px);max-width:calc(100vw - 24px);font-size:14px}
+.notebook-studio .modal-top{position:sticky;top:0;z-index:1;font-size:13px;min-height:45px}
+.notebook-studio .modal p,.notebook-studio .modal label:not(.control),.notebook-studio .modal li{font-size:14px;line-height:1.6}
+.notebook-studio .modal .hint{font-size:13px}
+.panel-empty{padding:28px;max-width:600px;margin:auto;color:#adc2d6;line-height:1.65}
+.panel-empty h3{font-size:18px;color:#e1f5fc}
+.notebook-studio .welcome{min-height:0;grid-template-columns:minmax(0,1fr);padding:24px;gap:15px}
+.notebook-studio .welcome-art{display:none}
+.notebook-studio .welcome h1{font-size:34px;margin:12px 0;line-height:1.15}
+.notebook-studio .welcome-content>p{font-size:14px;line-height:1.6}
+.notebook-studio .welcome-signature{margin-top:16px}
+.notebook-studio .empty-stems{min-height:0;overflow:auto}
+@media(min-width:1500px){.notebook-studio .welcome{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.notebook-studio .welcome-art{display:block}}
+@media(max-width:1150px){.notebook-studio .brand small{display:none}.notebook-studio .brand strong span{display:none}.notebook-studio .topbar{gap:7px}.notebook-studio .topbar nav button{padding:5px;font-size:12px}.notebook-studio .project-title{max-width:180px}.notebook-studio .transport{gap:7px}.notebook-studio .ab-group>span{display:none}.notebook-studio .workspace-modes>span{display:none}.notebook-studio .statusbar>span:last-child{display:none}}
+@media(max-width:950px){.notebook-studio .topbar{flex-wrap:wrap}.notebook-studio .topbar nav{flex:1}.notebook-studio .project-title{max-width:140px;min-width:90px}.notebook-studio .brand strong{display:none}.notebook-studio .transport{gap:5px}.notebook-studio .ab-group button{padding:5px;font-size:11px}.notebook-studio .dsp-load{min-width:42px}.notebook-studio .workspace-modes button{font-size:11px}.notebook-studio .track-row,.notebook-studio .ruler,.notebook-studio .regions-row{grid-template-columns:150px minmax(0,1fr)}}
+@media(max-height:650px){.notebook-studio .topbar{min-height:47px;padding-block:4px}.notebook-studio .brand-mark{width:30px;height:30px;min-width:30px}.notebook-studio .transport{min-height:54px;padding-block:4px}.notebook-studio .time-display small{display:none}.notebook-studio .workspace-modes{min-height:32px;padding-block:2px}.notebook-studio .statusbar{min-height:19px;height:19px;padding-block:2px}.notebook-studio .command-input textarea{min-height:52px}.notebook-studio .command-input>small{margin-top:4px}}
+
+/* Keep the welcome canvas full-size without empty panel frames. Preferences resume with a project. */
+.notebook-studio.is-welcome .workspace-shell{display:block}
+.notebook-studio.is-welcome .workspace-center{height:100%}
+.notebook-studio.is-welcome .workspace-dock,.notebook-studio.is-welcome .workspace-floating,.notebook-studio.is-welcome .workspace-splitter,.notebook-studio.is-welcome .workspace-bottom-holder{display:none}
+
+.notebook-studio .json-editor{font-size:14px;line-height:1.55;min-height:clamp(180px,45dvh,420px)}

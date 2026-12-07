@@ -1,0 +1,416 @@
+{
+  "date": "2026-10-16",
+  "implementation_commit": "1981f252cce47952de3437e685133093eb63a997",
+  "method": "Static XML category/command inventory compared against literal import adapter mappings; not licensed Cubase behavioral validation",
+  "preset": "Pro Tools Key Commands (not Cubase default)",
+  "source_sha256": "8ee8583ba59fe906c87c6cb44de13cda5bc5e28aa445bfd7499fdd9cb26f63e0",
+  "categories": 43,
+  "entries": 1337,
+  "mapped_entries": 52,
+  "mapped_entries_with_key": 49,
+  "unmapped_entries_with_key": 131,
+  "rows": [
+    {
+      "category": "Preferences",
+      "entries": 114,
+      "mapped_entries": 0,
+      "mapped_with_key": 0,
+      "unmapped_with_key": 1,
+      "mapped_actions": []
+    },
+    {
+      "category": "Edit",
+      "entries": 95,
+      "mapped_entries": 17,
+      "mapped_with_key": 17,
+      "unmapped_with_key": 14,
+      "mapped_actions": [
+        "edit.snap",
+        "edit.undo",
+        "edit.redo",
+        "edit.cut",
+        "edit.copy",
+        "edit.paste",
+        "edit.delete",
+        "edit.selectAll",
+        "edit.selectNone",
+        "edit.duplicate",
+        "edit.open",
+        "edit.pasteOrigin",
+        "edit.split",
+        "edit.moveToCursor",
+        "track.solo",
+        "track.mute",
+        "edit.muteEvents"
+      ]
+    },
+    {
+      "category": "Mixer",
+      "entries": 60,
+      "mapped_entries": 0,
+      "mapped_with_key": 0,
+      "unmapped_with_key": 1,
+      "mapped_actions": []
+    },
+    {
+      "category": "Devices",
+      "entries": 20,
+      "mapped_entries": 1,
+      "mapped_with_key": 1,
+      "unmapped_with_key": 5,
+      "mapped_actions": [
+        "view.mixer"
+      ]
+    },
+    {
+      "category": "Media",
+      "entries": 34,
+      "mapped_entries": 0,
+      "mapped_with_key": 0,
+      "unmapped_with_key": 2,
+      "mapped_actions": []
+    },
+    {
+      "category": "MIDI Quantize",
+      "entries": 13,
+      "mapped_entries": 0,
+      "mapped_with_key": 0,
+      "unmapped_with_key": 0,
+      "mapped_actions": []
+    },
+    {
+      "category": "Set Insert Length",
+      "entries": 10,
+      "mapped_entries": 0,
+      "mapped_with_key": 0,
+      "unmapped_with_key": 0,
+      "mapped_actions": []
+    },
+    {
+      "category": "Beat Designer",
+      "entries": 5,
+      "mapped_entries": 0,
+      "mapped_with_key": 0,
+      "unmapped_with_key": 0,
+      "mapped_actions": []
+    },
+    {
+      "category": "Arranger",
+      "entries": 5,
+      "mapped_entries": 0,
+      "mapped_with_key": 0,
+      "unmapped_with_key": 0,
+      "mapped_actions": []
+    },
+    {
+      "category": "Transport",
+      "entries": 117,
+      "mapped_entries": 11,
+      "mapped_with_key": 8,
+      "unmapped_with_key": 48,
+      "mapped_actions": [
+        "transport.locators",
+        "transport.selection",
+        "transport.play",
+        "transport.stop",
+        "transport.toggle",
+        "transport.record",
+        "transport.start",
+        "transport.cycle",
+        "view.transport",
+        "transport.nextEvent",
+        "transport.previousEvent"
+      ]
+    },
+    {
+      "category": "Zoom",
+      "entries": 38,
+      "mapped_entries": 5,
+      "mapped_with_key": 5,
+      "unmapped_with_key": 5,
+      "mapped_actions": [
+        "zoom.in",
+        "zoom.out",
+        "zoom.selection",
+        "zoom.full"
+      ]
+    },
+    {
+      "category": "Nudge",
+      "entries": 16,
+      "mapped_entries": 2,
+      "mapped_with_key": 2,
+      "unmapped_with_key": 4,
+      "mapped_actions": [
+        "nudge.left",
+        "nudge.right"
+      ]
+    },
+    {
+      "category": "Scores Statusbar",
+      "entries": 9,
+      "mapped_entries": 0,
+      "mapped_with_key": 0,
+      "unmapped_with_key": 0,
+      "mapped_actions": []
+    },
+    {
+      "category": "Score Functions",
+      "entries": 85,
+      "mapped_entries": 0,
+      "mapped_with_key": 0,
+      "unmapped_with_key": 0,
+      "mapped_actions": []
+    },
+    {
+      "category": "File",
+      "entries": 36,
+      "mapped_entries": 4,
+      "mapped_with_key": 4,
+      "unmapped_with_key": 5,
+      "mapped_actions": [
+        "file.new",
+        "file.open",
+        "file.save",
+        "file.importAudio"
+      ]
+    },
+    {
+      "category": "Navigate",
+      "entries": 13,
+      "mapped_entries": 0,
+      "mapped_with_key": 0,
+      "unmapped_with_key": 8,
+      "mapped_actions": []
+    },
+    {
+      "category": "Preset",
+      "entries": 3,
+      "mapped_entries": 0,
+      "mapped_with_key": 0,
+      "unmapped_with_key": 0,
+      "mapped_actions": []
+    },
+    {
+      "category": "Project",
+      "entries": 30,
+      "mapped_entries": 0,
+      "mapped_with_key": 0,
+      "unmapped_with_key": 9,
+      "mapped_actions": []
+    },
+    {
+      "category": "AddTrack",
+      "entries": 15,
+      "mapped_entries": 0,
+      "mapped_with_key": 0,
+      "unmapped_with_key": 1,
+      "mapped_actions": []
+    },
+    {
+      "category": "Editors",
+      "entries": 3,
+      "mapped_entries": 0,
+      "mapped_with_key": 0,
+      "unmapped_with_key": 3,
+      "mapped_actions": []
+    },
+    {
+      "category": "Inspector",
+      "entries": 11,
+      "mapped_entries": 0,
+      "mapped_with_key": 0,
+      "unmapped_with_key": 0,
+      "mapped_actions": []
+    },
+    {
+      "category": "Audio",
+      "entries": 32,
+      "mapped_entries": 0,
+      "mapped_with_key": 0,
+      "unmapped_with_key": 3,
+      "mapped_actions": []
+    },
+    {
+      "category": "Hitpoints",
+      "entries": 7,
+      "mapped_entries": 0,
+      "mapped_with_key": 0,
+      "unmapped_with_key": 0,
+      "mapped_actions": []
+    },
+    {
+      "category": "Audio Realtime Processing",
+      "entries": 4,
+      "mapped_entries": 0,
+      "mapped_with_key": 0,
+      "unmapped_with_key": 0,
+      "mapped_actions": []
+    },
+    {
+      "category": "MIDI",
+      "entries": 61,
+      "mapped_entries": 0,
+      "mapped_with_key": 0,
+      "unmapped_with_key": 1,
+      "mapped_actions": []
+    },
+    {
+      "category": "Sample Editor",
+      "entries": 8,
+      "mapped_entries": 0,
+      "mapped_with_key": 0,
+      "unmapped_with_key": 0,
+      "mapped_actions": []
+    },
+    {
+      "category": "Tool",
+      "entries": 33,
+      "mapped_entries": 12,
+      "mapped_with_key": 12,
+      "unmapped_with_key": 0,
+      "mapped_actions": [
+        "tool.next",
+        "tool.previous",
+        "tool.select",
+        "tool.range",
+        "tool.split",
+        "tool.glue",
+        "tool.erase",
+        "tool.zoom",
+        "tool.mute",
+        "tool.draw",
+        "tool.play",
+        "tool.drum"
+      ]
+    },
+    {
+      "category": "Automation",
+      "entries": 36,
+      "mapped_entries": 0,
+      "mapped_with_key": 0,
+      "unmapped_with_key": 2,
+      "mapped_actions": []
+    },
+    {
+      "category": "Control Room",
+      "entries": 43,
+      "mapped_entries": 0,
+      "mapped_with_key": 0,
+      "unmapped_with_key": 0,
+      "mapped_actions": []
+    },
+    {
+      "category": "Import",
+      "entries": 1,
+      "mapped_entries": 0,
+      "mapped_with_key": 0,
+      "unmapped_with_key": 0,
+      "mapped_actions": []
+    },
+    {
+      "category": "Export",
+      "entries": 1,
+      "mapped_entries": 0,
+      "mapped_with_key": 0,
+      "unmapped_with_key": 0,
+      "mapped_actions": []
+    },
+    {
+      "category": "Process Project Logical Editor",
+      "entries": 36,
+      "mapped_entries": 0,
+      "mapped_with_key": 0,
+      "unmapped_with_key": 0,
+      "mapped_actions": []
+    },
+    {
+      "category": "Process",
+      "entries": 15,
+      "mapped_entries": 0,
+      "mapped_with_key": 0,
+      "unmapped_with_key": 0,
+      "mapped_actions": []
+    },
+    {
+      "category": "Process Plug-in",
+      "entries": 207,
+      "mapped_entries": 0,
+      "mapped_with_key": 0,
+      "unmapped_with_key": 0,
+      "mapped_actions": []
+    },
+    {
+      "category": "Analyze",
+      "entries": 2,
+      "mapped_entries": 0,
+      "mapped_with_key": 0,
+      "unmapped_with_key": 0,
+      "mapped_actions": []
+    },
+    {
+      "category": "Process Logical Preset",
+      "entries": 40,
+      "mapped_entries": 0,
+      "mapped_with_key": 0,
+      "unmapped_with_key": 0,
+      "mapped_actions": []
+    },
+    {
+      "category": "Scores",
+      "entries": 12,
+      "mapped_entries": 0,
+      "mapped_with_key": 0,
+      "unmapped_with_key": 0,
+      "mapped_actions": []
+    },
+    {
+      "category": "Score Align Elements",
+      "entries": 7,
+      "mapped_entries": 0,
+      "mapped_with_key": 0,
+      "unmapped_with_key": 0,
+      "mapped_actions": []
+    },
+    {
+      "category": "Score Symbol Palettes",
+      "entries": 16,
+      "mapped_entries": 0,
+      "mapped_with_key": 0,
+      "unmapped_with_key": 0,
+      "mapped_actions": []
+    },
+    {
+      "category": "Score Meter Scale",
+      "entries": 20,
+      "mapped_entries": 0,
+      "mapped_with_key": 0,
+      "unmapped_with_key": 0,
+      "mapped_actions": []
+    },
+    {
+      "category": "Workspaces",
+      "entries": 12,
+      "mapped_entries": 0,
+      "mapped_with_key": 0,
+      "unmapped_with_key": 12,
+      "mapped_actions": []
+    },
+    {
+      "category": "Windows",
+      "entries": 5,
+      "mapped_entries": 0,
+      "mapped_with_key": 0,
+      "unmapped_with_key": 0,
+      "mapped_actions": []
+    },
+    {
+      "category": "Macro",
+      "entries": 7,
+      "mapped_entries": 0,
+      "mapped_with_key": 0,
+      "unmapped_with_key": 7,
+      "mapped_actions": []
+    }
+  ]
+}

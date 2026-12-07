@@ -1,0 +1,35 @@
+{
+  "name": "stempilot-ai-studio",
+  "version": "1.0.0-dev.9",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc -b && vite build",
+    "tauri": "tauri",
+    "test": "cargo test -p stempilot-core",
+    "qa": "cargo run -p stempilot-core --release --bin qa -- qa-output"
+  },
+  "dependencies": {
+    "@floating-ui/dom": "1.7.4",
+    "@tauri-apps/api": "^2.8.0",
+    "@tauri-apps/plugin-dialog": "^2.4.0",
+    "@tonaljs/chord-detect": "4.10.1",
+    "fuse.js": "7.1.0",
+    "lucide-react": "^0.468.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.8.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@types/three": "^0.180.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "axe-core": "4.14.1",
+    "playwright": "1.62.1",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}

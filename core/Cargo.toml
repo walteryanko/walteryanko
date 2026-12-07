@@ -1,0 +1,18 @@
+[package]
+name = "stempilot-core"
+version = "2.0.0-beta.10"
+edition = "2021"
+
+[dependencies]
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+symphonia = { version = "0.5", features = ["wav", "flac", "mp3", "aiff", "pcm", "ogg", "vorbis", "caf", "isomp4", "alac"] }
+hound = "3.5"
+rustfft = "6"
+sha2 = "0.10"
+ebur128 = "=0.1.10"
+midly = { version = "=0.5.3", default-features = false, features = ["std"] }
+
+[dev-dependencies]
+tempfile = "3"

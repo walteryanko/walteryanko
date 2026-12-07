@@ -1,0 +1,10 @@
+import {useState} from 'react';
+type Props={busy:boolean;onCall:(op:string,data?:unknown)=>Promise<any>};
+export default function DiagnosticsPanel({busy,onCall}:Props){
+  const [report,setReport]=useState<Record<string,any>|null>(null),[path,setPath]=useState('');
+  const run=async(exporting=false)=>{const r=await onCall(exporting?'support_export':'diagnostics');if(r){setReport(r.report);setPath(r.path??'');}};
+  return <section><h2>Diagnóstico · Self Test</h2><p>Verifica a instalação e o DSP local. Não envia dados e não faz chamadas à IA.</p><div className="button-row"><button disabled={busy} onClick={()=>void run()}>Executar verificação</button><button disabled={busy} onClick={()=>void run(true)}>Exportar support package</button></div>
+  {report&&<><dl className="master-values"><dt>Versão</dt><dd>{report.app_version} · BETA</dd><dt>Sistema / CPU</dt><dd>{report.os_family} · {report.architecture} · {report.logical_cpus??'—'} processadores lógicos</dd><dt>RAM disponível</dt><dd>{report.memory?.available_bytes?`${(report.memory.available_bytes/1024**3).toFixed(1)} GiB`:'Indisponível'}</dd><dt>Saída de áudio</dt><dd>{report.audio?.device_available?'Disponível':'Nenhuma saída confirmada'} · {report.audio?.sample_rate} Hz</dd><dt>WebView2</dt><dd>{report.webview2_version??'Versão não detectada'}</dd><dt>Modelo HTDemucs</dt><dd>{report.model_integrity?'SHA-256 conferido':'Ausente ou divergente'}</dd><dt>Permissão de escrita</dt><dd>{report.project_write_access?'Confirmada':'Falhou'}</dd><dt>DSP bypass / loudness</dt><dd>{report.self_tests?.master_bypass&&report.self_tests?.loudness_calibration?'Verificações sintéticas aprovadas':'Falha detectada'}</dd><dt>IA</dt><dd>{report.ai?.enabled?'Ativada pelo usuário':'Opcional · desligada'} · sem chamada durante teste</dd></dl><p className="hint">Escuta, instalação completa e estabilidade do driver exigem avaliação humana. Este teste não homologa o áudio do dispositivo.</p></>}
+  {path&&<><p>Relatório salvo. Não contém músicas, chaves, prompts ou caminhos pessoais.</p><code className="path">{path}</code></>}
+  </section>;
+}

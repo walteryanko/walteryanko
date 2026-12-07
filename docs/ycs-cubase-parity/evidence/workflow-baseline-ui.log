@@ -1,0 +1,43 @@
+✔ legacy default is preserved; Cubase shortcuts require opt-in (1.733449ms)
+✔ official tools use top-row codes, not numpad (0.170474ms)
+✔ Shift redo and Caps Lock use the same physical letter (0.257373ms)
+✔ AltGr, IME, dead keys and repeating delete cannot edit (0.192226ms)
+✔ unexpected modifiers never match plain commands (0.135492ms)
+✔ customization preserves inherited assignments and refuses collisions (1.085575ms)
+✔ preset roundtrip and malformed imports fail closed (0.55137ms)
+✔ logical bindings accept accented ABNT2 characters (0.265615ms)
+✔ cancel after moving multiple notes restores exact originals (0.400155ms)
+✔ group bounds preserve intervals and relative distance (0.289741ms)
+✔ Alt drag makes independent notes and cancellation removes copies (0.34297ms)
+✔ click without movement does not create an undo version (0.117785ms)
+✔ resize left preserves note end; right cannot collapse to zero (0.215481ms)
+✔ split preserves end and pitch; glue reconstructs adjacent notes (0.267639ms)
+✔ off-grid movement remains possible without snap (0.116003ms)
+✔ clip source trim preserves original end and does not edit input (7.295002ms)
+✔ clip slip and fades clamp to source and event bounds (0.135311ms)
+✔ pattern probability seed and ratchets produce repeatable musical events (0.351623ms)
+✔ chord inversion preserves pitch classes and moves bass up an octave (0.190674ms)
+✔ invalid pattern parameters are rejected before editing (0.170383ms)
+✔ FFT path preserves measured coordinates and drops corrupt bins (1.077102ms)
+✔ Masking proposal protects vocal, uses a free band, and never mutates the mix (1.176139ms)
+✔ Masking proposal rejects invented tracks, unsafe frequencies, and occupied EQ (0.691058ms)
+✔ 3D spectral body differentiates low and high frequency energy, with valid finite geometry (9.513332ms)
+✔ Visual macros read the shared current mix, including direct width edits and version restoration (0.298574ms)
+✔ Visual activity derives from audio meter; muted or missing samples have no invented pulse (0.500244ms)
+✔ notebook defaults give AI the full-height right dock and a separate large Mix Plan (2.243747ms)
+✔ every configured panel survives move, close, reopen and switching active dock tab (0.753882ms)
+✔ opening an already-visible window emits a fresh activation request without touching its contents or geometry (0.731969ms)
+✔ notebook and small-window viewport keeps all floating windows reachable and central area usable (0.54453ms)
+✔ very small windows float docks instead of trapping panels outside the usable area (0.166157ms)
+✔ malformed data, non-finite dimensions, missing panels and invalid dock tabs safely recover (0.375309ms)
+✔ saved preferences round-trip layout only, with corruption and denied storage handled (0.677377ms)
+✔ review preset opens an expandable full plan; mixing preset retains accessible FX and mixer (0.143613ms)
+✔ restored windows from removed external monitor and degenerate viewport remain finite (0.195651ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 425.933346

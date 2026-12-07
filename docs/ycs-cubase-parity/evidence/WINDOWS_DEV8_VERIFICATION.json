@@ -1,0 +1,105 @@
+{
+  "observed_at": "2026-10-16T04:01:25.598Z",
+  "version": "1.0.0-dev.8",
+  "source_commit": "1981f252cce47952de3437e685133093eb63a997",
+  "source_archive_sha256": "af9f2294433129625e72ed853ee9f1fe72d9d3a88f37c61dcf81327a1f93e9e7",
+  "workflow": {
+    "id": 38845235316,
+    "url": "https://github.com/walteryanko/personal-composition-model/actions/runs/38845235316",
+    "status": "completed",
+    "conclusion": "success",
+    "started_at": "2026-10-16T03:23:02Z",
+    "completed_by": "2026-10-16T04:00:21Z",
+    "job_id": 116794322726,
+    "host": "Microsoft Windows Server 2025",
+    "image": "windows-2025-vs2026"
+  },
+  "tests": {
+    "rust": {
+      "passed": 221,
+      "failed": 0,
+      "ignored": 7
+    },
+    "node_passed": 44,
+    "node_failed": 0,
+    "composer_tests": 4,
+    "browser_legacy": true,
+    "browser_production_app": true,
+    "portable": true,
+    "installed": true,
+    "native_window_install_uninstall": true
+  },
+  "physical_user_16gb_pc": false,
+  "physical_playback_capture": false,
+  "licensed_cubase_behavioral_execution": false,
+  "release": {
+    "id": 414523028,
+    "url": "https://github.com/walteryanko/personal-composition-model/releases/tag/ycs-music-daw-1.0.0-dev.8",
+    "tag": "ycs-music-daw-1.0.0-dev.8",
+    "prerelease": true,
+    "published_at": "2026-10-16T03:59:58Z",
+    "assets": [
+      {
+        "id": 646070786,
+        "name": "SHA256SUMS.txt",
+        "bytes": 304,
+        "sha256": "aa4af9d12cab485f73cdc67069676ed32f2f9066c55d47100a74641f7f3f3627",
+        "url": "https://github.com/walteryanko/personal-composition-model/releases/download/ycs-music-daw-1.0.0-dev.8/SHA256SUMS.txt",
+        "state": "uploaded"
+      },
+      {
+        "id": 646070785,
+        "name": "WINDOWS-BUILD-MANIFEST.json",
+        "bytes": 1621,
+        "sha256": "db6c0ff41f16dc92da2080433f0ef24baae93661004bef3ed8cbc82e8c7065e5",
+        "url": "https://github.com/walteryanko/personal-composition-model/releases/download/ycs-music-daw-1.0.0-dev.8/WINDOWS-BUILD-MANIFEST.json",
+        "state": "uploaded"
+      },
+      {
+        "id": 646070787,
+        "name": "YCS-Music-DAW-Portable-1.0.0-dev.8.zip",
+        "bytes": 112946961,
+        "sha256": "fd2c51164fe29d5f28a25de6baf3dda0ce6860d3577faed9e035687a4727474d",
+        "url": "https://github.com/walteryanko/personal-composition-model/releases/download/ycs-music-daw-1.0.0-dev.8/YCS-Music-DAW-Portable-1.0.0-dev.8.zip",
+        "state": "uploaded"
+      },
+      {
+        "id": 646070779,
+        "name": "YCS-Music-DAW-Setup-1.0.0-dev.8.exe",
+        "bytes": 105647222,
+        "sha256": "66fa43f605fb118b8c36f5b7fa1b249c031600834636426fe8e102f808933673",
+        "url": "https://github.com/walteryanko/personal-composition-model/releases/download/ycs-music-daw-1.0.0-dev.8/YCS-Music-DAW-Setup-1.0.0-dev.8.exe",
+        "state": "uploaded"
+      },
+      {
+        "id": 646070789,
+        "name": "YCS-Windows-Evidence-1.0.0-dev.8.zip",
+        "bytes": 67306576,
+        "sha256": "f607421132dc97a75608ee4cdf1c7c869c70291ad6ae7fc96a813a8f525aceb8",
+        "url": "https://github.com/walteryanko/personal-composition-model/releases/download/ycs-music-daw-1.0.0-dev.8/YCS-Windows-Evidence-1.0.0-dev.8.zip",
+        "state": "uploaded"
+      }
+    ]
+  },
+  "evidence_method": "Completed Windows workflow, job logs, verified source commit and uploaded release asset metadata. SHA-256 values below are GitHub's asset digests; packaged binaries were executed and hashed in Windows CI, not re-downloaded or executed in this Linux workspace. The browser App tests use a separate IPC adapter and do not prove physical audio.",
+  "log_excerpt": [
+    "2026-10-16T03:23:46.2972692Z Microsoft Windows Server 2025",
+    "2026-10-16T03:23:46.2975869Z Image: windows-2025-vs2026",
+    "2026-10-16T03:24:32.6217508Z Recovered original source without reconstruction; 69 reviewed files applied",
+    "2026-10-16T03:29:53.3911437Z Ran 4 tests in 0.563s",
+    "2026-10-16T03:30:19.7657982Z # tests 44",
+    "2026-10-16T03:30:19.7658405Z # pass 44",
+    "2026-10-16T03:30:19.7658621Z # fail 0",
+    "2026-10-16T03:31:21.9221350Z Browser gesture/focus/preset tests passed",
+    "2026-10-16T03:31:40.3626393Z Production App workflow UI tests passed",
+    "2026-10-16T03:44:09.1539744Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s",
+    "2026-10-16T03:44:14.1953152Z test result: ok. 0 passed; 0 failed; 5 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+    "2026-10-16T03:44:14.2069631Z test result: ok. 0 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+    "2026-10-16T03:58:51.4721713Z portable packaged E2E passed; WAV peak 0.169872716069221",
+    "2026-10-16T03:58:51.4729277Z portable event separation: 24.8015619 seconds; fixture: synthetic 75ms; not a quality benchmark",
+    "2026-10-16T03:59:12.5615938Z installed packaged E2E passed; WAV peak 0.169872716069221",
+    "2026-10-16T03:59:12.5626195Z installed event separation: 0.1672922 seconds; fixture: synthetic 75ms; not a quality benchmark",
+    "2026-10-16T03:59:18.2835085Z Windows installer, packaged composer, native window and uninstall verified"
+  ]
+}
+

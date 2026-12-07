@@ -1,0 +1,312 @@
+{
+  "date": "2026-10-16",
+  "method": "Static PE headers/imports/version resources, OLE inventory and XML schema; never executed",
+  "authenticity": "Third-party Drive package, no independently verified publisher digest or Authenticode trust validation",
+  "files": [
+    {
+      "name": "Cubase15.exe",
+      "bytes": 134304640,
+      "sha256": "291b02c4a80243bb8d7d12f4ce8dfc55d5fef79fba555f412ee4d68cd36b13ff"
+    },
+    {
+      "name": "urls-cubase.xml",
+      "bytes": 12788,
+      "sha256": "bdb5f5b8a18a6003e5ecfe7092ceef95ca21940afdf6c2f656297b8a72c69008"
+    },
+    {
+      "name": "Pro-Tools-Key-Commands.xml",
+      "bytes": 179069,
+      "sha256": "8ee8583ba59fe906c87c6cb44de13cda5bc5e28aa445bfd7499fdd9cb26f63e0"
+    },
+    {
+      "name": "Cubase15.msi",
+      "bytes": 2498560,
+      "sha256": "633eb90416c8ce9f36891c582994aec88c94fd3482d66885f17cb99b71a15b92"
+    }
+  ],
+  "pe": {
+    "machine": "0x8664",
+    "version_resources": {
+      "CompanyName": "Steinberg Media Technologies",
+      "FileDescription": "Cubase 15",
+      "FileVersion": "15.0.5.114",
+      "InternalName": "Cubase 15",
+      "LegalCopyright": "ï¿½ 2000-2025",
+      "OriginalFilename": "Cubase15.exe",
+      "ProductName": "Cubase 15 for Windows",
+      "ProductVersion": "15.0.5"
+    },
+    "sections": [
+      ".text",
+      "IPPCODE",
+      ".rdata",
+      ".data",
+      ".pdata",
+      "IPPDATA",
+      ".itt_not",
+      "_RDATA",
+      ".rsrc"
+    ],
+    "import_libraries": [
+      "CRYPT32.dll",
+      "SHELL32.dll",
+      "R2RTRUST.dll",
+      "SHLWAPI.dll",
+      "USER32.dll",
+      "ole32.dll",
+      "imagegenerator.dll",
+      "MSVCP140.dll",
+      "WINMM.dll",
+      "CONCRT140.dll",
+      "dbghelp.dll",
+      "dxgi.dll",
+      "dwmapi.dll",
+      "api-ms-win-core-handle-l1-1-0.dll",
+      "api-ms-win-core-synch-l1-1-0.dll",
+      "api-ms-win-core-synch-l1-2-1.dll",
+      "api-ms-win-core-processthreads-l1-1-0.dll",
+      "api-ms-win-core-synch-l1-2-0.dll",
+      "api-ms-win-core-string-l1-1-0.dll",
+      "api-ms-win-core-libraryloader-l1-2-0.dll",
+      "api-ms-win-core-libraryloader-l1-2-1.dll",
+      "api-ms-win-core-errorhandling-l1-1-0.dll",
+      "api-ms-win-core-heap-l2-1-0.dll",
+      "api-ms-win-core-string-l2-1-0.dll",
+      "api-ms-win-core-processthreads-l1-1-1.dll",
+      "api-ms-win-core-processtopology-l1-1-0.dll",
+      "api-ms-win-core-com-l1-1-0.dll",
+      "api-ms-win-core-sysinfo-l1-1-0.dll",
+      "api-ms-win-core-localization-l1-2-0.dll",
+      "api-ms-win-core-localization-l1-2-2.dll",
+      "api-ms-win-core-registry-l1-1-0.dll",
+      "api-ms-win-core-file-l1-1-0.dll",
+      "api-ms-win-core-namedpipe-l1-1-0.dll",
+      "api-ms-win-core-processenvironment-l1-1-0.dll",
+      "api-ms-win-core-sysinfo-l1-2-0.dll",
+      "api-ms-win-core-profile-l1-1-0.dll",
+      "api-ms-win-core-io-l1-1-0.dll",
+      "api-ms-win-core-io-l1-1-1.dll",
+      "api-ms-win-core-debug-l1-1-0.dll",
+      "api-ms-win-core-file-l1-2-0.dll",
+      "api-ms-win-core-file-l2-1-0.dll",
+      "api-ms-win-core-datetime-l1-1-0.dll",
+      "OLEAUT32.dll",
+      "api-ms-win-core-memory-l1-1-0.dll",
+      "api-ms-win-core-console-l1-2-0.dll",
+      "api-ms-win-core-console-l1-1-0.dll",
+      "api-ms-win-core-timezone-l1-1-0.dll",
+      "api-ms-win-core-console-l2-1-0.dll",
+      "api-ms-win-core-processthreads-l1-1-3.dll",
+      "WS2_32.dll",
+      "api-ms-win-core-file-l1-2-2.dll",
+      "api-ms-win-core-file-l2-1-2.dll",
+      "api-ms-win-core-rtlsupport-l1-1-0.dll",
+      "api-ms-win-core-interlocked-l1-1-0.dll",
+      "pdh.dll",
+      "COMCTL32.dll",
+      "UxTheme.dll",
+      "prntvpt.dll",
+      "api-ms-win-shcore-scaling-l1-1-1.dll",
+      "AVRT.dll",
+      "KERNEL32.dll",
+      "VCRUNTIME140.dll",
+      "VCRUNTIME140_1.dll",
+      "api-ms-win-crt-runtime-l1-1-0.dll",
+      "api-ms-win-crt-string-l1-1-0.dll",
+      "api-ms-win-crt-heap-l1-1-0.dll",
+      "api-ms-win-crt-stdio-l1-1-0.dll",
+      "api-ms-win-crt-math-l1-1-0.dll",
+      "api-ms-win-crt-utility-l1-1-0.dll",
+      "api-ms-win-crt-convert-l1-1-0.dll",
+      "api-ms-win-crt-time-l1-1-0.dll",
+      "api-ms-win-crt-environment-l1-1-0.dll",
+      "api-ms-win-crt-locale-l1-1-0.dll",
+      "ADVAPI32.dll",
+      "COMDLG32.dll",
+      "GDI32.dll",
+      "graphics2d.dll",
+      "api-ms-win-core-heap-l1-1-0.dll"
+    ],
+    "certificate_bytes": 1408
+  },
+  "msi": {
+    "ole_stream_count": 217
+  },
+  "preset": {
+    "name": "Pro Tools Key Commands (NOT default Cubase bindings)",
+    "categories": [
+      {
+        "category": "Preferences",
+        "commands": 114
+      },
+      {
+        "category": "Edit",
+        "commands": 95
+      },
+      {
+        "category": "Mixer",
+        "commands": 60
+      },
+      {
+        "category": "Devices",
+        "commands": 20
+      },
+      {
+        "category": "Media",
+        "commands": 34
+      },
+      {
+        "category": "MIDI Quantize",
+        "commands": 13
+      },
+      {
+        "category": "Set Insert Length",
+        "commands": 10
+      },
+      {
+        "category": "Beat Designer",
+        "commands": 5
+      },
+      {
+        "category": "Arranger",
+        "commands": 5
+      },
+      {
+        "category": "Transport",
+        "commands": 117
+      },
+      {
+        "category": "Zoom",
+        "commands": 38
+      },
+      {
+        "category": "Nudge",
+        "commands": 16
+      },
+      {
+        "category": "Scores Statusbar",
+        "commands": 9
+      },
+      {
+        "category": "Score Functions",
+        "commands": 85
+      },
+      {
+        "category": "File",
+        "commands": 36
+      },
+      {
+        "category": "Navigate",
+        "commands": 13
+      },
+      {
+        "category": "Preset",
+        "commands": 3
+      },
+      {
+        "category": "Project",
+        "commands": 30
+      },
+      {
+        "category": "AddTrack",
+        "commands": 15
+      },
+      {
+        "category": "Editors",
+        "commands": 3
+      },
+      {
+        "category": "Inspector",
+        "commands": 11
+      },
+      {
+        "category": "Audio",
+        "commands": 32
+      },
+      {
+        "category": "Hitpoints",
+        "commands": 7
+      },
+      {
+        "category": "Audio Realtime Processing",
+        "commands": 4
+      },
+      {
+        "category": "MIDI",
+        "commands": 61
+      },
+      {
+        "category": "Sample Editor",
+        "commands": 8
+      },
+      {
+        "category": "Tool",
+        "commands": 33
+      },
+      {
+        "category": "Automation",
+        "commands": 36
+      },
+      {
+        "category": "Control Room",
+        "commands": 43
+      },
+      {
+        "category": "Import",
+        "commands": 1
+      },
+      {
+        "category": "Export",
+        "commands": 1
+      },
+      {
+        "category": "Process Project Logical Editor",
+        "commands": 36
+      },
+      {
+        "category": "Process",
+        "commands": 15
+      },
+      {
+        "category": "Process Plug-in",
+        "commands": 207
+      },
+      {
+        "category": "Analyze",
+        "commands": 2
+      },
+      {
+        "category": "Process Logical Preset",
+        "commands": 40
+      },
+      {
+        "category": "Scores",
+        "commands": 12
+      },
+      {
+        "category": "Score Align Elements",
+        "commands": 7
+      },
+      {
+        "category": "Score Symbol Palettes",
+        "commands": 16
+      },
+      {
+        "category": "Score Meter Scale",
+        "commands": 20
+      },
+      {
+        "category": "Workspaces",
+        "commands": 12
+      },
+      {
+        "category": "Windows",
+        "commands": 5
+      },
+      {
+        "category": "Macro",
+        "commands": 7
+      }
+    ]
+  }
+}

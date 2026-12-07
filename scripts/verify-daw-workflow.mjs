@@ -1,0 +1,42 @@
+import {createRequire} from 'node:module';
+import {writeFile,mkdir} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const require=createRequire(import.meta.url);const {chromium}=require('playwright');
+const options={headless:true};if(process.env.YCS_CHROMIUM_MODULE){const {default:b}=await import(process.env.YCS_CHROMIUM_MODULE);options.executablePath=await b.executablePath();options.args=[...b.args.filter(a=>!a.startsWith('--use-gl')&&!a.startsWith('--use-angle')&&a!=='--in-process-gpu'),'--disable-gpu','--use-gl=disabled'];}
+const browser=await chromium.launch(options),page=await browser.newPage({viewport:{width:1600,height:1000}}),errors=[];
+page.on('pageerror',e=>errors.push(String(e)));
+const evidence=()=>page.evaluate(()=>window.__workflow.evidence());
+try {
+ await page.goto('http://127.0.0.1:1420/scripts/workflow-app.html');
+ const project=page.getByRole('region',{name:'Janela de projeto',exact:true});await project.waitFor();
+ assert.equal(await page.getByRole('button',{name:'COMPOSE',exact:true}).count(),0);assert.equal(await page.getByRole('button',{name:'GENERATE',exact:true}).count(),0);
+ const event=project.getByRole('button',{name:'Evento Bateria 2',exact:true});await event.dblclick();
+ const editor=page.getByRole('region',{name:'Editor inferior',exact:true});await editor.waitFor();assert.ok((await editor.textContent()).includes('Bateria'));
+ assert.equal(await page.locator('[data-panel="inspector"]').isVisible(),true);assert.equal(await project.isVisible(),true);
+ await editor.getByText('Ganho (dB)',{exact:true}).locator('input').fill('-9');await editor.getByText('Duração (s)',{exact:true}).locator('input').click();
+ let state=await evidence(),tid=state.project.tracks[0].id;assert.equal(state.project.music.clips[tid][1].gain,-9);assert.equal(state.project.music.clips[tid][0].gain,0);
+ await project.getByLabel('Editor de eventos de áudio',{exact:true}).focus();await page.keyboard.press('Control+z');assert.equal((await evidence()).project.music.clips[tid][1].gain,-3);await page.keyboard.press('Control+Shift+z');assert.equal((await evidence()).project.music.clips[tid][1].gain,-9);
+ await project.getByRole('button',{name:'Evento Bateria 1',exact:true}).click();await page.keyboard.down('Shift');await event.click();await page.keyboard.up('Shift');
+ await page.keyboard.press('Control+ArrowRight');state=await evidence();assert.equal(state.project.music.clips[tid][1].start-state.project.music.clips[tid][0].start,5);assert.ok(state.project.music.clips[tid][0].start>0);
+ await page.keyboard.press('Control+d');assert.equal((await evidence()).project.music.clips[tid].length,4);await page.keyboard.press('Control+z');assert.equal((await evidence()).project.music.clips[tid].length,2);
+ await page.keyboard.press('F3');await page.locator('[data-panel="mixer"]').waitFor();assert.equal(await project.isVisible(),true);
+ await page.locator('[data-panel="mixer"]').getByRole('button',{name:'Baixo',exact:true}).click();assert.equal(await project.locator('.daw-track-header[data-selected="true"] strong').textContent(),'Baixo');
+ await page.locator('[data-panel="mixer"] summary').first().click();assert.equal(await page.getByLabel('Canal do console',{exact:true}).inputValue(),(await evidence()).project.tracks[1].id);
+ await project.getByRole('button',{name:'Evento Bateria 1',exact:true}).click();assert.equal(await page.getByLabel('Canal do console',{exact:true}).inputValue(),tid);
+ await project.getByLabel('Editor de eventos de áudio',{exact:true}).focus();await page.keyboard.press('Control+Alt+e');assert.equal(await page.locator('.workspace-bottom-holder').count(),0);await page.keyboard.press('Control+Alt+e');assert.equal(await page.locator('.workspace-bottom-holder').count(),1);
+ await project.getByRole('button',{name:'Evento Teclado 1',exact:true}).dblclick();assert.ok((await editor.textContent()).includes('Piano Roll'));assert.equal(await project.isVisible(),true);
+ const velocity=editor.getByLabel('Lane de velocity',{exact:true});await velocity.scrollIntoViewIfNeeded();const vr=await velocity.boundingBox();const vx=vr.x+8+(vr.width-16)/16;
+ await page.mouse.move(vx,vr.y+50);await page.mouse.down();await page.mouse.move(vx,vr.y+26,{steps:3});await page.mouse.up();assert.ok((await evidence()).project.music.midi[0].notes[0].velocity>100);
+ await project.getByLabel('Editor de eventos de áudio',{exact:true}).focus();await page.keyboard.press('Control+s');assert.ok((await evidence()).calls.some(c=>c.op==='save'));
+ await page.getByLabel('Configurações',{exact:true}).click();await page.getByRole('button',{name:'Visual',exact:true}).click();await page.getByRole('button',{name:'Perfil 16 GB · edição fluida',exact:true}).click();await page.getByRole('button',{name:'Salvar preferências',exact:true}).click();assert.equal((await evidence()).settings.analyzer_fps,30);
+ await project.getByLabel('Editor de eventos de áudio',{exact:true}).focus();await page.keyboard.press('Control+f');assert.equal(await project.getByLabel('Buscar pista').evaluate(e=>e===document.activeElement),true);await page.keyboard.type('Bateria');assert.equal(await project.locator('.daw-track-row').count(),1);await page.keyboard.press('Control+a');await page.keyboard.press('Delete');assert.equal((await evidence()).project.music.clips[tid].length,2);
+ await project.getByLabel('Editor de eventos de áudio',{exact:true}).focus();await page.keyboard.press('Space');assert.equal((await evidence()).playing,true);await page.keyboard.press('Space');assert.equal((await evidence()).playing,false);
+ const xmlResult=await page.evaluate(async()=>{const {importCubaseKeys,cubaseChord}=await import('/src/cubase-key-import.ts');const body='<KeyCommandsPreset><member name="Preset"><list name="Categories"><item><string name="Name" value="Edit"/><list name="Commands"><item><string name="Name" value="Undo"/><string name="Key" value="Ctrl+Z"/></item><item><string name="Name" value="Copy"/><list name="Key"><item value="Ctrl+C"/><item value="C"/></list></item><item><string name="Name" value="Unimplemented command"/><string name="Key" value="F12"/></item></list></item></list></member></KeyCommandsPreset>';const parsed=importCubaseKeys(body);let refused=0;for(const invalid of ['<!DOCTYPE test>'+body,body.replace('Ctrl+C','Ctrl+Z'),'<wrong/>']){try{importCubaseKeys(invalid);}catch{refused++;}}return {...parsed,refused,pad:cubaseChord('Ctrl+Pad +')};});
+ assert.deepEqual(xmlResult.preferences.bindings['edit.copy'],['Ctrl+KeyC','KeyC']);assert.equal(xmlResult.unsupported,1);assert.equal(xmlResult.refused,3);assert.equal(xmlResult.pad,'Ctrl+NumpadAdd');
+ await page.setViewportSize({width:1366,height:768});await page.getByLabel('Configurações',{exact:true}).click();await page.getByRole('button',{name:'Fechar janela',exact:true}).click();
+ await page.evaluate(()=>{for(const el of document.querySelectorAll('.workspace-content-editor,.daw-arrangement-scroll'))el.scrollTop=0;});
+ const compact=await page.evaluate(()=>{const lane=document.querySelector('.daw-arrangement-scroll').getBoundingClientRect(),dock=document.querySelector('.workspace-bottom-holder').getBoundingClientRect();return {lane_height:lane.height,visible_lane_height:Math.min(lane.bottom,dock.top)-lane.top,lower_zone_height:dock.height};});
+ assert.ok(compact.visible_lane_height>=120,`Notebook timeline obscured by lower zone: ${JSON.stringify(compact)}`);
+ assert.deepEqual(errors,[]);await mkdir('qa-output',{recursive:true});await page.screenshot({path:'qa-output/project-workflow-ui.png',fullPage:true});
+ await writeFile('qa-output/project-workflow-ui.json',JSON.stringify({platform:process.platform,production_app:true,ipc:'test adapter',real_audio:false,unified_selection:true,inspector_persists:true,lower_zone_editor_mixer:true,group_nudge_duplicate_undo:true,event_gain_undo_redo:true,velocity_lane:true,typing_protection:true,profile_16gb_30hz:true,composition_ui_removed:true,cubase_xml_import_validation:true,viewport_1366x768:compact,save_command:true,transport_shortcuts:true,errors},null,2));console.log('Production App workflow UI tests passed');
+} catch(error){await page.screenshot({path:'qa-output/workflow-failure.png',fullPage:true});console.error('Page errors:',errors);throw error;} finally {await browser.close();}

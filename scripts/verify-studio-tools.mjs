@@ -1,0 +1,64 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {writeFile} from 'node:fs/promises';
+import {browserForTest} from './repo-trials/measure-ui.mjs';
+
+const require = createRequire(import.meta.url);
+const browser = await browserForTest();
+try {
+  const page=await browser.newPage({locale:'pt-BR',viewport:{width:1366,height:768}});
+  const errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  await page.goto('http://127.0.0.1:1420/scripts/workflow-app.html');
+  const project=page.getByRole('region',{name:'Janela de projeto'});
+  const tool=project.getByRole('button',{name:'Cortar',exact:true});
+  const tooltip=page.getByRole('tooltip');
+  await tool.waitFor();
+  assert.equal((await tool.innerText()).trim(),'');
+  await page.mouse.move(0,0);
+  assert.equal(await tooltip.count(),0);
+  await tool.hover();
+  await tooltip.waitFor();
+  assert.match(await tooltip.innerText(),/Cortar|Dividir/i);
+  const bounds=await tooltip.boundingBox();
+  assert.ok(bounds.x>=0&&bounds.x+bounds.width<=1366&&bounds.y>=0&&bounds.y+bounds.height<=768);
+  await tooltip.hover();
+  await page.waitForTimeout(180);
+  assert.equal(await tooltip.isVisible(),true);
+  await page.keyboard.press('Escape');
+  await tooltip.waitFor({state:'hidden'});
+  await page.mouse.move(0,0);
+  await tool.focus();
+  await tooltip.waitFor();
+  assert.equal(await tooltip.getAttribute('id'),await tool.getAttribute('aria-describedby'));
+  assert.equal(await tool.getAttribute('aria-pressed'),'false');
+  await page.keyboard.press('Enter');
+  assert.equal(await tool.getAttribute('aria-pressed'),'true');
+  await project.getByRole('button',{name:'Selecionar',exact:true}).click();
+  const search=project.getByLabel('Buscar pista');
+  await search.fill('baterria');assert.equal(await project.locator('.daw-track-row').count(),1);
+  assert.equal(await project.locator('.daw-track-header strong').innerText(),'Bateria');
+  await search.fill('zzqqvv');await project.getByText('Nenhuma pista encontrada.',{exact:true}).waitFor();
+  await search.fill('');
+  await project.getByRole('button',{name:'Evento Teclado 1'}).dblclick();
+  // Use the same session mutation as the editor. Save refreshes the production app through IPC.
+  await page.evaluate(async()=>{
+    const {project,position}=window.__workflow.evidence(),m=project.music,beat=position*m.bpm/60;
+    await window.__TAURI_INTERNALS__.invoke('api',{op:'music_set_track',data:{id:m.midi[0].id,notes:[60,64,67].map(pitch=>({id:crypto.randomUUID(),beat,length:2,pitch,velocity:96}))}});
+  });
+  await page.getByRole('button',{name:'Salvar projeto',exact:true}).first().click();
+  await page.getByLabel('Acorde no cursor',{exact:true}).waitFor();
+  assert.equal(await page.getByLabel('Acorde no cursor',{exact:true}).innerText(),'CM');
+  await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
+  const audit=await page.evaluate(async()=>await window.axe.run({include:[['.daw-project'],['.topbar'],['.transport'],['.workspace-modes']]},{runOnly:{type:'rule',values:['button-name','label','select-name','aria-valid-attr-value','aria-allowed-attr']}}));
+  const issues=audit.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}));
+  assert.deepEqual(issues,[]);
+  await page.getByRole('button',{name:'Configurações',exact:true}).click();
+  await page.getByRole('button',{name:'Visual',exact:true}).click();
+  await page.getByRole('img',{name:'Perfil visual',exact:true}).focus();
+  await tooltip.waitFor();
+  assert.match(await tooltip.innerText(), /30 Hz/);
+  assert.deepEqual(errors,[]);
+  await writeFile('qa-output/studio-tools.json',JSON.stringify({hover:true,focus:true,escape:true,within_viewport:true,keyboard_activation:true,typo_lookup:true,empty_state:true,chord_in_editor:'CM',secondary_panel_context_help:true,axe_rules:5,violations:issues,ipc:'fixture',physical_audio:false},null,2));
+  console.log('Compact toolbars, fuzzy search, chord display and accessibility passed');
+} finally {await browser.close();}

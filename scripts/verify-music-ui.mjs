@@ -1,0 +1,53 @@
+import {createRequire} from 'node:module';
+import {writeFile,mkdir} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const require=createRequire(import.meta.url);
+let chromium;try{({chromium}=require('playwright'));}catch{({chromium}=createRequire(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES+'/package.json')('playwright'));}
+const launchOptions={headless:true};
+if(process.env.YCS_CHROMIUM_MODULE){const {default:bundled}=await import(process.env.YCS_CHROMIUM_MODULE);launchOptions.executablePath=await bundled.executablePath();launchOptions.args=[...bundled.args.filter(a=>!a.startsWith("--use-gl")&&!a.startsWith("--use-angle")&&a!=="--in-process-gpu"),"--disable-gpu","--use-gl=disabled"];}
+const browser=await chromium.launch(launchOptions);const page=await browser.newPage({viewport:{width:1366,height:768}});const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+const evidence=()=>page.locator('#evidence').textContent().then(JSON.parse);
+try{
+ await page.goto('http://127.0.0.1:1420/scripts/ux-harness.html');await page.getByRole('button',{name:'Atalhos',exact:true}).click();
+ await page.getByRole('dialog').getByRole('combobox').selectOption('cubase15');await page.getByRole('button',{name:'Buscar por tecla pressionada',exact:true}).click();await page.keyboard.press('Control+s');assert.equal(await page.getByLabel('Buscar comando ou tecla').inputValue(),'Ctrl+S');assert.equal(await page.locator('.ycs-command-list>div').count(),1);await page.getByLabel('Buscar comando ou tecla').fill('');await page.getByRole('button',{name:'Fechar atalhos'}).click();
+ const c=page.getByLabel('Piano roll editável');await c.scrollIntoViewIfNeeded();const box=await c.boundingBox();const x=box.x+52+1.4*50,y=box.y+24+12*14+7;
+ await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x+100,y,{steps:5});await page.keyboard.press('Escape');await page.mouse.up();assert.equal((await evidence()).commits,0);assert.equal((await evidence()).notes[0].beat,1);
+ await page.mouse.move(x,y);await page.keyboard.down('Alt');await page.mouse.down();await page.mouse.move(x+100,y,{steps:5});await page.mouse.up();await page.keyboard.up('Alt');assert.equal((await evidence()).commits,1);assert.equal((await evidence()).notes.length,2);assert.equal((await evidence()).notes[0].beat,1);assert.equal((await evidence()).notes[1].pitch,84);
+ await page.getByLabel('Nome do projeto').fill('teste');await page.keyboard.press('Control+a');await page.keyboard.press('Delete');assert.equal((await evidence()).notes.length,2);
+ await c.focus();await page.keyboard.press('Control+s');assert.equal((await evidence()).save,1);
+ await page.keyboard.press('8');assert.equal(await page.getByRole('button',{name:'Desenhar',exact:true}).getAttribute('aria-pressed'),'true');
+ await page.mouse.click(box.x+52+6.1*50,y);assert.equal((await evidence()).notes.length,3);assert.equal((await evidence()).notes.at(-1).length,.25);
+ await page.keyboard.press('1');const before=await evidence();await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x+30,y,{steps:3});await c.dispatchEvent('pointercancel',{pointerId:1});await page.mouse.up();assert.equal((await evidence()).commits,before.commits);assert.deepEqual((await evidence()).notes,before.notes);
+ await page.getByRole('button',{name:'Atalhos',exact:true}).click();await page.keyboard.press('Control+s');assert.equal((await evidence()).save,1);await page.getByRole('button',{name:'Fechar atalhos'}).click();
+ await page.getByRole('button',{name:'Lock',exact:true}).click();await c.focus();await page.keyboard.press('Control+a');await page.keyboard.press('Delete');assert.equal((await evidence()).notes.length,3);
+ const audioEvidence=()=>page.locator('#audio-evidence').textContent().then(JSON.parse);
+ const a=page.getByRole('button',{name:'Evento Fonte A 1',exact:true});await a.scrollIntoViewIfNeeded();await a.click();let ab=await a.boundingBox();let ax=ab.x+ab.width/2,ay=ab.y+ab.height/2;
+ await page.mouse.move(ax,ay);await page.mouse.down();await page.mouse.move(ax+80,ay,{steps:4});await page.keyboard.press('Escape');await page.mouse.up();assert.equal((await audioEvidence()).commits,0);assert.equal((await audioEvidence()).clips.a[0].start,1);
+ await page.mouse.move(ax,ay);await page.mouse.down();await page.mouse.move(ax+40,ay,{steps:3});await page.keyboard.press('Control+z');await page.mouse.up();assert.equal((await audioEvidence()).commits,0);assert.equal((await evidence()).undo,0);
+ await page.mouse.move(ax,ay);await page.keyboard.down('Alt');await page.mouse.down();await page.mouse.move(ax+80,ay,{steps:4});await page.mouse.up();await page.keyboard.up('Alt');assert.equal((await audioEvidence()).clips.a.length,2);assert.equal((await audioEvidence()).clips.a[1].start,3);
+ await a.click();await page.keyboard.press('Control+c');await page.getByRole('button',{name:'Evento Fonte B 1',exact:true}).click();await page.keyboard.press('Control+v');assert.equal((await audioEvidence()).commits,1);assert.equal((await audioEvidence()).clips.b.length,1);await page.getByRole('status').filter({hasText:'pista de origem'}).waitFor();
+ await a.click();await page.keyboard.press('Control+v');assert.equal((await audioEvidence()).clips.a.length,3);assert.equal((await audioEvidence()).clips.a[2].start,4);
+ const workspace=page.getByRole('region',{name:'Integrated workspace fixture'});
+ await workspace.getByRole('button',{name:'Evento Origem 2 2',exact:true}).click();await workspace.getByText('Stem Separation Studio · evento selecionado',{exact:true}).click();await workspace.getByRole('button',{name:'Separar evento',exact:true}).click();
+ const calls=JSON.parse(await page.locator('#workspace-evidence').textContent());assert.equal(calls.at(-1).data.id,'wb');assert.equal(calls.at(-1).data.clip_id,'wb2');
+ await workspace.getByRole('button',{name:'Evento Instrumento MIDI 1',exact:true}).click();assert.equal(await workspace.getByRole('button',{name:'Separar evento',exact:true}).isDisabled(),true);
+ await page.getByRole('button',{name:'Lock',exact:true}).click();await page.getByRole('button',{name:'Atalhos',exact:true}).click();await page.getByRole('dialog').getByRole('combobox').selectOption('ycs');await page.getByRole('button',{name:'Fechar atalhos'}).click();await c.scrollIntoViewIfNeeded();const rb=await c.boundingBox();const prior=await evidence();
+ await page.mouse.move(rb.x+52+1.4*50,rb.y+24+12*14+7);await page.mouse.down({button:'right'});await page.keyboard.press('Escape');await page.mouse.up({button:'right'});assert.deepEqual((await evidence()).notes,prior.notes);assert.equal((await evidence()).commits,prior.commits);
+ const consoleUI=page.getByRole('region',{name:'Console fixture'});
+ await consoleUI.locator('summary').click();assert.equal(await consoleUI.locator('.mixer').evaluate(e=>getComputedStyle(e).overflowY),'auto');await consoleUI.getByRole('button',{name:'+ Bus',exact:true}).click();
+ await consoleUI.getByLabel('Nome do bus',{exact:true}).fill('Grupo teste');
+ await consoleUI.getByLabel('Canal do console',{exact:true}).selectOption('t1');
+ const busId=await consoleUI.getByLabel('Saída do console',{exact:true}).locator('option').filter({hasText:'Grupo teste'}).getAttribute('value');
+ await consoleUI.getByLabel('Saída do console',{exact:true}).selectOption(busId);
+ await consoleUI.getByLabel('Fader dB',{exact:true}).fill('-6');
+ await consoleUI.getByRole('button',{name:'+ Send',exact:true}).click();await consoleUI.getByLabel('Posição send 1',{exact:true}).selectOption('pre');
+ await consoleUI.getByRole('button',{name:'+ Ponto no cursor',exact:true}).click();
+ await consoleUI.getByLabel('Valor ponto 1',{exact:true}).fill('-12');
+ await consoleUI.getByRole('button',{name:'Aplicar console',exact:true}).click();
+ const consoleCalls=JSON.parse(await page.locator('#console-evidence').textContent());const command=consoleCalls.at(-1);
+ assert.equal(command.op,'console_update');assert.equal(command.data.console.channels.t1.output,busId);assert.equal(command.data.console.channels.t1.fader_db,-6);assert.equal(command.data.console.channels.t1.sends[0].pre_fader,true);assert.equal(command.data.console.channels.t1.lanes[0].points[0].value,-12);
+ assert.equal(await consoleUI.getByRole('button',{name:'Aplicar console',exact:true}).isDisabled(),true);
+ await consoleUI.getByLabel('Fader dB',{exact:true}).fill('-9');await consoleUI.getByRole('button',{name:'Atualizar sessão console',exact:true}).click();assert.equal(await consoleUI.getByLabel('Fader dB',{exact:true}).inputValue(),'-9');await consoleUI.getByRole('button',{name:'Reverter edição',exact:true}).click();assert.equal(await consoleUI.getByLabel('Fader dB',{exact:true}).inputValue(),'-6');
+ assert.deepEqual(errors,[]);await mkdir('qa-output',{recursive:true});await page.screenshot({path:'qa-output/keyboard-mouse-ui.png',fullPage:true});await writeFile('qa-output/keyboard-mouse-ui.json',JSON.stringify({browser:'Chromium',platform:process.platform,viewport:'1366x768',escape_rollback:true,pointercancel_rollback:true,alt_duplicate:true,typing_protection:true,dialog_protection:true,tool_keys:true,locked_track:true,quantized_draw:true,audio_event_rollback:true,audio_event_duplicate:true,clipboard_source_identity:true,selected_event_identity:true,midi_cannot_separate_unrelated_audio:true,search_pressed_key:true,undo_cancels_event_drag:true,legacy_right_delete_cancel:true,console_create_route_send_automation_apply_revert:true,real_audio:false},null,2));
+ console.log('Browser gesture/focus/preset tests passed');
+}finally{await browser.close();}

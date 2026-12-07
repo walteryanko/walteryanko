@@ -1,0 +1,69 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "YCS Music DAW",
+  "version": "1.0.0-dev.9",
+  "identifier": "studio.yanko.ycsmusic",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build",
+    "devUrl": "http://localhost:1420",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "YCS Music DAW · development candidate",
+        "width": 1366,
+        "height": 768,
+        "minWidth": 900,
+        "minHeight": 520,
+        "backgroundColor": "#050b13",
+        "dragDropEnabled": true,
+        "preventOverflow": true,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src ipc: http://ipc.localhost; object-src 'none'; base-uri 'self'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "shortDescription": "Audio recording, editing, MIDI and intelligent mixing",
+    "publisher": "Yanko Creative Studio",
+    "category": "Music",
+    "icon": [
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper",
+        "silent": true
+      },
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": [
+          "PortugueseBR",
+          "English"
+        ],
+        "displayLanguageSelector": true,
+        "installerIcon": "icons/icon.ico"
+      }
+    },
+    "resources": {
+      "../composer/": "composer/",
+      "../runtime/python/": "runtime/python/",
+      "../runtime/ffmpeg/": "runtime/ffmpeg/",
+      "../docs/DEV9-NOTICES.txt": "licenses/DEV9-NOTICES.txt",
+      "../docs/THIRD_PARTY_LICENSES.txt": "licenses/THIRD_PARTY_LICENSES.txt",
+      "../models/": "models/",
+      "../separation/vendor/DEMUCS-MODEL-LICENSE": "licenses/DEMUCS-MODEL-LICENSE",
+      "../docs/ycs-cubase-parity/": "docs/ycs-cubase-parity/",
+      "../docs/SOUNDCRAFT-NOTICE.txt": "licenses/SOUNDCRAFT-NOTICE.txt",
+      "../docs/soundcraft-integration/": "docs/soundcraft-integration/"
+    }
+  }
+}

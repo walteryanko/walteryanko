@@ -1,0 +1,22 @@
+{
+  "browser": "Chromium",
+  "platform": "linux",
+  "viewport": "1366x768",
+  "escape_rollback": true,
+  "pointercancel_rollback": true,
+  "alt_duplicate": true,
+  "typing_protection": true,
+  "dialog_protection": true,
+  "tool_keys": true,
+  "locked_track": true,
+  "quantized_draw": true,
+  "audio_event_rollback": true,
+  "audio_event_duplicate": true,
+  "clipboard_source_identity": true,
+  "selected_event_identity": true,
+  "midi_cannot_separate_unrelated_audio": true,
+  "search_pressed_key": true,
+  "undo_cancels_event_drag": true,
+  "legacy_right_delete_cancel": true,
+  "real_audio": false
+}

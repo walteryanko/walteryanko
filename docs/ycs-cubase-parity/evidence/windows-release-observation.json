@@ -1,0 +1,100 @@
+{
+  "observed_at": "2026-10-13T16:56:52.255Z",
+  "source_commit": "dc7beabd44a0a33619500c9384da1c4037901fc6",
+  "workflow": {
+    "id": 38429940133,
+    "url": "https://github.com/walteryanko/personal-composition-model/actions/runs/38429940133",
+    "started_at": "2026-10-13T16:22:16Z",
+    "completed_by": "2026-10-13T16:55:19Z",
+    "status": "completed",
+    "conclusion": "success",
+    "job_id": 115409495601,
+    "host": "Microsoft Windows Server 2025",
+    "image": "windows-2025-vs2026",
+    "image_version": "20260925.250.1"
+  },
+  "tests": {
+    "rust": {
+      "passed": 210,
+      "failed": 0,
+      "ignored": 7
+    },
+    "node": {
+      "passed": 35,
+      "failed": 0
+    },
+    "python": {
+      "passed": 4,
+      "failed": 0
+    },
+    "browser": "passed",
+    "portable_e2e": "passed",
+    "installed_e2e": "passed",
+    "native_window_and_uninstall": "passed"
+  },
+  "event_separation": {
+    "fixture": "synthetic 75 ms; not a quality benchmark",
+    "portable_operation_seconds": 24.5483824,
+    "installed_operation_seconds": 0.1796035,
+    "note": "Full operation time, including prepare/inference or validated cache/import. Installed run can reuse the first run's cache. Not a cold-inference comparison or Lenovo benchmark."
+  },
+  "release": {
+    "id": 411907720,
+    "url": "https://github.com/walteryanko/personal-composition-model/releases/tag/ycs-music-daw-1.0.0-dev.6",
+    "tag": "ycs-music-daw-1.0.0-dev.6",
+    "prerelease": true,
+    "published_at": "2026-10-13T16:55:03Z",
+    "assets": [
+      {
+        "id": 637665905,
+        "name": "SHA256SUMS.txt",
+        "bytes": 304,
+        "digest": "sha256:28bf7338738d0d48f8e794f6525a9f4017296ef8fc7301b4f03a6148d3229cfe",
+        "url": "https://github.com/walteryanko/personal-composition-model/releases/download/ycs-music-daw-1.0.0-dev.6/SHA256SUMS.txt",
+        "state": "uploaded"
+      },
+      {
+        "id": 637665900,
+        "name": "WINDOWS-BUILD-MANIFEST.json",
+        "bytes": 1418,
+        "digest": "sha256:a5935c51c74fda0120a2719c3db622f1c3e38c2e1d811db7a0003d2e4d77d0de",
+        "url": "https://github.com/walteryanko/personal-composition-model/releases/download/ycs-music-daw-1.0.0-dev.6/WINDOWS-BUILD-MANIFEST.json",
+        "state": "uploaded"
+      },
+      {
+        "id": 637665897,
+        "name": "YCS-Music-DAW-Portable-1.0.0-dev.6.zip",
+        "bytes": 112758783,
+        "digest": "sha256:a6f7ead94e073e5c68b33a62069c0390d305d581c0232921808aa32ed2f96c01",
+        "url": "https://github.com/walteryanko/personal-composition-model/releases/download/ycs-music-daw-1.0.0-dev.6/YCS-Music-DAW-Portable-1.0.0-dev.6.zip",
+        "state": "uploaded"
+      },
+      {
+        "id": 637665911,
+        "name": "YCS-Music-DAW-Setup-1.0.0-dev.6.exe",
+        "bytes": 105521434,
+        "digest": "sha256:bf467133c7b67da4689866256ca528805c435d131e0726c0dc4b830bdace9270",
+        "url": "https://github.com/walteryanko/personal-composition-model/releases/download/ycs-music-daw-1.0.0-dev.6/YCS-Music-DAW-Setup-1.0.0-dev.6.exe",
+        "state": "uploaded"
+      },
+      {
+        "id": 637665899,
+        "name": "YCS-Windows-Evidence-1.0.0-dev.6.zip",
+        "bytes": 64950473,
+        "digest": "sha256:37d9ad20ba8e7daa7cff509db9dbe4d9b6b0d0c3fcd2150b5320079544d13c24",
+        "url": "https://github.com/walteryanko/personal-composition-model/releases/download/ycs-music-daw-1.0.0-dev.6/YCS-Windows-Evidence-1.0.0-dev.6.zip",
+        "state": "uploaded"
+      }
+    ]
+  },
+  "evidence_method": "GitHub workflow status, completed job logs and release asset metadata. Binaries were validated in Windows CI; not executed in this Linux workspace.",
+  "log_excerpt": [
+    "2026-10-13T16:29:10.1741739Z Browser gesture/focus/preset tests passed",
+    "2026-10-13T16:41:07.6193062Z test event_stems_align_mute_undo_reopen_and_preserve_source ... ok",
+    "2026-10-13T16:54:05.7408595Z portable packaged E2E passed; WAV peak 0.169872716069221",
+    "2026-10-13T16:54:05.7409445Z portable event separation: 24.5483824 seconds; fixture: synthetic 75ms; not a quality benchmark",
+    "2026-10-13T16:54:25.4416972Z installed packaged E2E passed; WAV peak 0.169872716069221",
+    "2026-10-13T16:54:25.4428754Z installed event separation: 0.1796035 seconds; fixture: synthetic 75ms; not a quality benchmark",
+    "2026-10-13T16:54:29.7969956Z Windows installer, packaged composer, native window and uninstall verified"
+  ]
+}

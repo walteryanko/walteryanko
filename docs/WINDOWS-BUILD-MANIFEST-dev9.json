@@ -1,0 +1,45 @@
+{
+  "installed_e2e": true,
+  "artifacts": [
+    {
+      "bytes": 113077103,
+      "name": "YCS-Music-DAW-Portable-1.0.0-dev.9.zip",
+      "sha256": "95fe321bdfc15b0e32afce61157cc4b4a5d4ea96e6176701480476121cc447ce"
+    },
+    {
+      "bytes": 105740859,
+      "name": "YCS-Music-DAW-Setup-1.0.0-dev.9.exe",
+      "sha256": "8685949800f344fbe64a29b1eb11322ea26c7813a10b9c45e8bd2f33deb38af5"
+    }
+  ],
+  "commit": "f67375c41bae80ab4a2927e3d0d5ded8cf70d332",
+  "packaged_model_sha256": "72b17c42d308982ddb5069bc3bf48b81a5aac4cb6516e4366c0fa7cef6df0064",
+  "native_build": true,
+  "event_separation_native": true,
+  "encoded_export": {
+    "codec_sha256": "88f9ee4eeb630bed872ead460f96b0e6d1ce0ed27093d3c80c01fb8ceefac327",
+    "mp3_192kbps_verified": true,
+    "decoded_output_metered": true,
+    "flac_pcm24_verified": true,
+    "cpu_only": true,
+    "codec_bytes": 2091520,
+    "corresponding_sources_included": true
+  },
+  "workspace_arrange_persistence": true,
+  "workflow_run": "44454084415",
+  "packaged_portable_e2e": true,
+  "workflow_app_browser_tests": true,
+  "status": "development candidate, not final",
+  "ace_step": "Disabled",
+  "physical_user_16gb_tested": false,
+  "keyboard_mouse_browser_tests": true,
+  "install_uninstall_verified": true,
+  "lenovo_tested": false,
+  "golden_in_ci": false,
+  "console_routing_automation_packaged_e2e": true,
+  "windows_core_and_separation_tests": true,
+  "version": "1.0.0-dev.9",
+  "physical_audio_tested": false,
+  "profile": "Adaptive CPU workers; 8 GB and 16 GB visual presets",
+  "keyboard_mouse_contract_tests": true
+}

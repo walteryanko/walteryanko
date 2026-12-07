@@ -1,0 +1,5 @@
+https://github.com/sevagh/demucs.cpp
+commit f1206e9adeea103aef4a636b9e62297cf1f8e34e
+src/conv.hpp has two conditional hooks into native/bounded_conv.hpp; see docs/SEPARATION.md. Other src/ files are unmodified. model_apply.cpp is not compiled: streaming integration is in native/bridge.cpp.
+
+Windows adapter: model_load.cpp opens the UTF-8 model path via _wfopen/std::filesystem::u8path. Inference kernels unchanged.

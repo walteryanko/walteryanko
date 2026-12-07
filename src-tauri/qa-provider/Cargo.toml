@@ -1,0 +1,17 @@
+[package]
+name = "stempilot-provider-contract-qa"
+version = "1.0.0"
+edition = "2021"
+publish = false
+
+# Host-only QA workspace: avoids Tauri/WASAPI platform requirements while
+# compiling the actual provider module and its existing contract tests.
+[workspace]
+
+[dependencies]
+serde_json = "1"
+stempilot-core = { path = "../../core" }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+
+[patch.crates-io]
+symphonia-bundle-mp3 = { path = "../../vendor/symphonia-bundle-mp3" }

@@ -1,0 +1,12 @@
+[workspace]
+members = ["core", "separation", "src-tauri"]
+default-members = ["core"]
+resolver = "2"
+
+[profile.release]
+lto = false
+codegen-units = 1
+strip = true
+
+[patch.crates-io]
+symphonia-bundle-mp3 = { path = "vendor/symphonia-bundle-mp3" }

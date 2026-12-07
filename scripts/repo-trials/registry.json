@@ -1,0 +1,130 @@
+{
+  "@floating-ui/dom": {
+    "version": "1.7.4",
+    "repository": {
+      "url": "git+https://github.com/floating-ui/floating-ui.git",
+      "type": "git",
+      "directory": "packages/dom"
+    },
+    "license": "MIT",
+    "deprecated": null,
+    "integrity": "sha512-OOchDgh4F2CchOX94cRVqhvy7b3AFb+/rQXyswmzmGakRfkMgoWVjfnLWkRirfLEfuD4ysVW16eXzwt3jHIzKA=="
+  },
+  "fuse.js": {
+    "version": "7.1.0",
+    "repository": {
+      "url": "git+https://github.com/krisk/Fuse.git",
+      "type": "git"
+    },
+    "license": "Apache-2.0",
+    "deprecated": null,
+    "integrity": "sha512-trLf4SzuuUxfusZADLINj+dE8clK1frKdmqiJNb1Es75fmI5oY6X2mxLVUciLLjxqw/xr72Dhy+lER6dGd02FQ=="
+  },
+  "@tonaljs/chord-detect": {
+    "version": "4.10.1",
+    "repository": null,
+    "license": "MIT",
+    "deprecated": null,
+    "integrity": "sha512-ytJfg6eFDhw/U79MoZLIMWTssbwNXKoADfJEa7ItpsyC8kHlMgZOO5t7Uy06mCNycAhhep6s0jehPC8FX14t9w=="
+  },
+  "axe-core": {
+    "version": "4.14.1",
+    "repository": {
+      "url": "https://github.com/dequelabs/axe-core.git",
+      "type": "git"
+    },
+    "license": "MPL-2.0",
+    "deprecated": null,
+    "integrity": "sha512-FHfa+lmNjQZfJz1q8wKqIDwC6DExcHt/pkjNQb09a3NPjCKg2rhu5qb2S4r76ASyFNNtuFooJpZe37OgudVGtQ=="
+  },
+  "@tonejs/midi": {
+    "version": "2.0.28",
+    "repository": {
+      "url": "git+https://github.com/Tonejs/Midi.git",
+      "type": "git"
+    },
+    "license": "MIT",
+    "deprecated": null,
+    "integrity": "sha512-RII6YpInPsOZ5t3Si/20QKpNqB1lZ2OCFJSOzJxz38YdY/3zqDr3uaml4JuCWkdixuPqP1/TBnXzhQ39csyoVg=="
+  },
+  "fuzzysort": {
+    "version": "3.1.0",
+    "repository": {
+      "url": "git+https://github.com/farzher/fuzzysort.git",
+      "type": "git"
+    },
+    "license": "MIT",
+    "deprecated": null,
+    "integrity": "sha512-sR9BNCjBg6LNgwvxlBd0sBABvQitkLzoVY9MYYROQVX/FvfJ4Mai9LsGhDgd8qYdds0bY77VzYd5iuB+v5rwQQ=="
+  },
+  "rbush": {
+    "version": "4.0.1",
+    "repository": {
+      "url": "git://github.com/mourner/rbush.git",
+      "type": "git"
+    },
+    "license": "MIT",
+    "deprecated": null,
+    "integrity": "sha512-IP0UpfeWQujYC8Jg162rMNc01Rf0gWMMAb2Uxus/Q0qOFw4lCcq6ZnQEZwUoJqWyUGJ9th7JjwI4yIWo+uvoAQ=="
+  },
+  "uplot": {
+    "version": "1.6.32",
+    "repository": {
+      "url": "git+https://github.com/leeoniya/uPlot.git",
+      "type": "git"
+    },
+    "license": "MIT",
+    "deprecated": null,
+    "integrity": "sha512-KIMVnG68zvu5XXUbC4LQEPnhwOxBuLyW1AHtpm6IKTXImkbLgkMy+jabjLgSLMasNuGGzQm/ep3tOkyTxpiQIw=="
+  },
+  "wavesurfer.js": {
+    "version": "7.11.1",
+    "repository": {
+      "url": "git+ssh://git@github.com/katspaugh/wavesurfer.js.git",
+      "type": "git"
+    },
+    "license": "BSD-3-Clause",
+    "deprecated": null,
+    "integrity": "sha512-8Q+wwItpjJAlhQ7crQLtKwgfbqqczm5/wx+76K4PptP+MBAjB0OA78+A9OuLnULz/8GpAQ+fKM6s81DonEO0Sg=="
+  },
+  "meyda": {
+    "version": "5.6.3",
+    "repository": {
+      "url": "git+https://github.com/meyda/meyda.git",
+      "type": "git"
+    },
+    "license": "MIT",
+    "deprecated": null,
+    "integrity": "sha512-fAdwfzIi1WDoL0idUQvCD7dZ7EN74FYH83G+jZQO3Nr9yOEBtzFvcMg2KLdLlu6psSP8XFlO0kYynG5o/E681Q=="
+  },
+  "pitchy": {
+    "version": "4.1.0",
+    "repository": {
+      "url": "git+https://github.com/ianprime0509/pitchy.git",
+      "type": "git"
+    },
+    "license": "MIT",
+    "deprecated": null,
+    "integrity": "sha512-E8nQ8svBroGSMcc3qu2KvLHIuRYAIfrSkqDKWhjgj3WizseqWQXjQ+Q5t4g1CU73R5Euk+DAinyNFDK+KZw7zA=="
+  },
+  "hotkeys-js": {
+    "version": "3.13.9",
+    "repository": {
+      "url": "git+https://github.com/jaywcjlove/hotkeys-js.git",
+      "type": "git"
+    },
+    "license": "MIT",
+    "deprecated": null,
+    "integrity": "sha512-3TRCj9u9KUH6cKo25w4KIdBfdBfNRjfUwrljCLDC2XhmPDG0SjAZFcFZekpUZFmXzfYoGhFDcdx2gX/vUVtztQ=="
+  },
+  "@radix-ui/react-tooltip": {
+    "version": "1.2.8",
+    "repository": {
+      "url": "git+https://github.com/radix-ui/primitives.git",
+      "type": "git"
+    },
+    "license": "MIT",
+    "deprecated": null,
+    "integrity": "sha512-tY7sVt1yL9ozIxvmbtN5qtmH2krXcBCfjEiCgKGLqunJHvgvZG2Pcl2oQ3kbcZARb1BGEHdkLzcYGO8ynVlieg=="
+  }
+}

@@ -1,0 +1,15 @@
+#!/bin/sh
+# Give Clang's own SIMD headers precedence over MSVC declarations in the sysroot.
+# This changes compiler header discovery only; no DSP code or ISA is disabled.
+set -eu
+: "${STEMPILOT_REAL_CLANG:?Set STEMPILOT_REAL_CLANG to the absolute path of Clang 22 or newer.}"
+case "$STEMPILOT_REAL_CLANG" in
+  /*) ;;
+  *) echo 'STEMPILOT_REAL_CLANG must be an absolute compiler path.' >&2; exit 64 ;;
+esac
+STEMPILOT_CLANG_RESOURCE_DIR="$("$STEMPILOT_REAL_CLANG" -print-resource-dir)"
+if [ ! -f "$STEMPILOT_CLANG_RESOURCE_DIR/include/xmmintrin.h" ]; then
+  echo 'Clang SIMD headers are missing from the selected compiler resource directory.' >&2
+  exit 66
+fi
+exec "$STEMPILOT_REAL_CLANG" -nostdinc "-I$STEMPILOT_CLANG_RESOURCE_DIR/include" "$@"

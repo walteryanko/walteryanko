@@ -1,0 +1,9 @@
+test_independent_mode_ignores_a_selected_model_without_touching_it (__main__.ComposerPackageTests.test_independent_mode_ignores_a_selected_model_without_touching_it) ... ok
+test_isolated_independent_generation_is_deterministic_and_editable (__main__.ComposerPackageTests.test_isolated_independent_generation_is_deterministic_and_editable) ... ok
+test_unapproved_model_is_rejected_and_never_modified (__main__.ComposerPackageTests.test_unapproved_model_is_rejected_and_never_modified) ... ok
+test_unknown_composition_parameters_are_rejected (__main__.ComposerPackageTests.test_unknown_composition_parameters_are_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.278s
+
+OK

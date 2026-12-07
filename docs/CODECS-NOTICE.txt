@@ -1,0 +1,18 @@
+YCS Music DAW uses a separate, locally executed audio-only FFmpeg program.
+No personal model, corpus, prompt or audio is uploaded by the codec.
+
+FFmpeg 9.0.2: FFmpeg developers; LGPL 2.1 or later.
+https://ffmpeg.org/ ; https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz
+LAME 3.100: LAME developers; GNU Library General Public License 2 or later.
+https://lame.sourceforge.io/ ; https://sourceforge.net/projects/lame/files/lame/3.100/
+
+The unmodified corresponding sources, FFmpeg signature/key and exact build
+script are included in runtime/ffmpeg/source, alongside the full licenses and
+build configuration. You may modify, rebuild and replace this separate codec.
+It is built without GPL/nonfree features, network or video codecs. MinGW-w64
+and GCC runtime components retain their own licenses/runtime exception.
+The YCS application communicates with the codec as a separate process.
+
+FLAC is verified sample-for-sample against the rendered PCM24 WAV. MP3 is
+192 kbps and lossy; it is decoded fully, checked for duration, and metered.
+Encoded loudness/peak measurements come from the decoded output.
