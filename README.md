@@ -6,7 +6,7 @@ I build software that connects AI workflows, audio/music technology and process 
 
 ## Software para baixar e modificar
 
-- [YCS DAW: ferramentas de edição e sequenciador MIDI](software/ycs-daw/)
+- **YCS Music DAW · Windows x64:** [Instalador, versão portátil e código em ZIP](https://github.com/walteryanko/walteryanko/releases/tag/ycs-daw-desktop-v1.0.0-dev.9) · [Código completo e guia de contribuição](https://github.com/walteryanko/walteryanko/tree/ycs-daw-desktop) · [Editor MIDI para navegador](software/ycs-daw/)
 - [PCM Áudio: análise e composição MIDI](software/pcm-audio/)
 - [PCM Score: composição simbólica independente](software/pcm-score/)
 - [Coleções e experimentos científicos no ProcessLab](https://github.com/walteryanko/yanko-process-lab/tree/main/pesquisa)

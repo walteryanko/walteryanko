@@ -2,6 +2,7 @@
 
 | Projeto | Como usar | Download do código |
 | --- | --- | --- |
+| YCS Music DAW · desktop Windows x64 (1.0.0-dev.9) | [Instalador](https://github.com/walteryanko/walteryanko/releases/download/ycs-daw-desktop-v1.0.0-dev.9/YCS-Music-DAW-Setup-1.0.0-dev.9.exe) · [Portátil](https://github.com/walteryanko/walteryanko/releases/download/ycs-daw-desktop-v1.0.0-dev.9/YCS-Music-DAW-Portable-1.0.0-dev.9.zip) | [Código completo](https://github.com/walteryanko/walteryanko/tree/ycs-daw-desktop) · [ZIP de fontes](https://github.com/walteryanko/walteryanko/releases/download/ycs-daw-desktop-v1.0.0-dev.9/YCS-Music-DAW-Source-1.0.0-dev.9.zip) |
 | YCS DAW · edição MIDI | [Sequenciador, edição e testes](ycs-daw/) | [ZIP](../downloads/ycs-daw.zip?raw=true) |
 | PCM Áudio · v0.5.3, edição pública | [Análise, calibração e exportação MIDI](pcm-audio/) | [ZIP](../downloads/pcm-audio.zip?raw=true) |
 | PCM Score · núcleo simbólico dev2 | [Gerador independente de partituras em JSON](pcm-score/) | [ZIP](../downloads/pcm-score.zip?raw=true) |
