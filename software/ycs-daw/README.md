@@ -1,8 +1,12 @@
 # YCS DAW · ferramentas de edição MIDI
 
-Código de edição extraído da YCS Music DAW dev.9: padrões com swing, probabilidade e subdivisão, inversões de acordes, quantização, transposição e edição de eventos na timeline. A pequena interface de linha de comando permite usar o motor original e ouvir o resultado em qualquer editor MIDI.
+Código de edição extraído da YCS Music DAW dev.9: padrões com swing, probabilidade e subdivisão, inversões de acordes, quantização, transposição e edição de eventos na timeline. O painel de padrões e acordes vem do aplicativo original. Esta edição reúne esse painel, o motor de edição e uma interface de execução offline.
 
-Com Node.js 24, nesta pasta:
+**Abrir o programa:** baixe o ZIP, extraia a pasta e abra **Abrir-YCS-DAW.html** em um navegador atual. Não precisa instalar Node nem se conectar à internet. Abra “Patterns e acordes”, selecione os passos, prepare o padrão e insira as notas. Use “Ouvir” ou “Baixar MIDI”. Você pode combinar percussão e acordes, posicionar o cursor e desfazer a última inserção.
+
+**Para contribuir:** o componente original está em `src/PatternComposer.tsx`; a integração para uso offline, em `src/offline.tsx`. Com Node 24, rode `npm ci` e `npm run build` para recriar o HTML. As licenças de React, React DOM e Scheduler acompanham o pacote em `avisos/`.
+
+**Alternativa por linha de comando**, com Node.js 24:
 ```sh
 node sequencer.mjs exemplo.mid x...x... ..x...x. x.x.x.x.
 node --test test.mjs

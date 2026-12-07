@@ -1,0 +1,1 @@
+{"name":"ycs-daw-patterns-public","private":true,"type":"module","scripts":{"build":"node build.mjs","test":"node --test test.mjs"},"dependencies":{"react":"19.1.0","react-dom":"19.1.0"},"devDependencies":{"esbuild":"0.25.11"}}

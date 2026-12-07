@@ -1,7 +1,17 @@
+.gitignore
+Abrir-YCS-DAW.html
 LICENSE
 README.md
+avisos/react-LICENSE.txt
+avisos/react-dom-LICENSE.txt
+avisos/scheduler-LICENSE.txt
+build.mjs
+package-lock.json
+package.json
 sequencer.mjs
+src/PatternComposer.tsx
 src/arrangement-edit.ts
 src/music-tools.ts
+src/offline.tsx
 src/pattern-engine.ts
 test.mjs
