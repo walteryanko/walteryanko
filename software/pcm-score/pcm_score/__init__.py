@@ -1,0 +1,5 @@
+"""PCM Score: independent from the audio-based Personal Composition Model."""
+__version__ = "10.0.0.dev2"
+IR_VERSION = "pcm-symbolic-score-ir-v1"
+ANALYSIS_VERSION = "symbolic-analysis-1.0.0"
+ENGINE_VERSION = "symbolic-composer-1.1.0-instrumental-pilot"

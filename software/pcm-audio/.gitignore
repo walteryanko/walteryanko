@@ -1,0 +1,9 @@
+data/
+logs/
+.venv/
+__pycache__/
+*.pyc
+.env*
+*.mid
+*.wav
+*.mp3

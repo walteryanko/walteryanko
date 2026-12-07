@@ -4,6 +4,15 @@
 
 I build software that connects AI workflows, audio/music technology and process systems. My background in Chemical Engineering and state estimation shapes how I work: model the system, make decisions observable, test the behavior and document the limits.
 
+## Software para baixar e modificar
+
+- [YCS DAW: ferramentas de edição e sequenciador MIDI](software/ycs-daw/)
+- [PCM Áudio: análise e composição MIDI](software/pcm-audio/)
+- [PCM Score: composição simbólica independente](software/pcm-score/)
+- [Coleções e experimentos científicos no ProcessLab](https://github.com/walteryanko/yanko-process-lab/tree/main/pesquisa)
+
+[Downloads e instruções de contribuição](software/)
+
 ## Selected projects
 
 | Project | Engineering evidence | Explore |

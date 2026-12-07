@@ -1,0 +1,10 @@
+LICENSE
+README.md
+gerar.py
+pcm_score/__init__.py
+pcm_score/analysis.py
+pcm_score/composer.py
+pcm_score/instruments.py
+pcm_score/ir.py
+pcm_score/originality.py
+test_publico.py
